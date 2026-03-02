@@ -125,7 +125,7 @@ jobs:
   stop-instance:
     runs-on: ubuntu-latest
     needs: [deploy]
-    if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && always() && vars.AUTO_STOP_AFTER_DEPLOY == 'true'
+    if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && always() && needs.deploy.result == 'success' && vars.AUTO_STOP_AFTER_DEPLOY != 'false'
     steps:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
