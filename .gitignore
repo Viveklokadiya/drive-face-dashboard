@@ -32,3 +32,7 @@ backend/.pytest_cache/
 frontend/test-results/
 frontend/playwright-report/
 UI/
+
+infra/terraform/.terraform/
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.*
