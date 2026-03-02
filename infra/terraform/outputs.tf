@@ -25,3 +25,11 @@ output "default_subnet_ids" {
 output "current_security_group_ids" {
   value = local.current_sg_ids
 }
+
+output "managed_instance_id" {
+  value = try(aws_instance.app.id, null)
+}
+
+output "managed_security_group_id" {
+  value = try(aws_security_group.app_sg.id, null)
+}
