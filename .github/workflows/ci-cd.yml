@@ -50,8 +50,18 @@ jobs:
             cd /home/ubuntu/drive-face-dashboard
             git fetch --all --prune
             git reset --hard "origin/${BRANCH_NAME}"
-            if command -v docker-compose >/dev/null 2>&1; then
-              docker-compose up -d --build backend-api backend-worker frontend
+
+            # Prefer Compose v2; fallback to v1 only if v2 is unavailable.
+            if docker compose version >/dev/null 2>&1; then
+              COMPOSE_CMD="docker compose"
+            elif command -v docker-compose >/dev/null 2>&1; then
+              COMPOSE_CMD="docker-compose"
             else
-              docker compose up -d --build backend-api backend-worker frontend
+              echo "No Docker Compose found on server"
+              exit 1
             fi
+
+            # Do not rebuild heavy images on each deploy (prevents no-space failures).
+            # Current stack uses bind-mounted source for backend/frontend.
+            $COMPOSE_CMD up -d --force-recreate backend-api backend-worker frontend
+            $COMPOSE_CMD ps
